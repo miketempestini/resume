@@ -20,6 +20,19 @@ const onScrollBar = () => topbar && topbar.classList.toggle('scrolled', scrollY 
 addEventListener('scroll', onScrollBar, { passive: true });
 onScrollBar();
 
+// ── Demo cards, from the DEMOS list in index.html ──
+// Built before the reveal and spotlight below, so the cards get both.
+const youtubeId = link => (link.match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})/) || [])[1] || '';
+if (typeof DEMOS !== 'undefined') {
+  $('.library').innerHTML = DEMOS.map(d => {
+    const id = youtubeId(d.video);
+    return `<button type="button" class="spot demo reveal${id ? '' : ' soon'}" data-cat="${d.category}" data-youtube="${id}">
+      <div class="demo-thumb"><img src="${d.image}" alt="" loading="lazy" /><span class="demo-play"><svg width="20" height="20" aria-hidden="true"><use href="#g-play"/></svg></span>${id ? '' : '<span class="demo-len">soon</span>'}</div>
+      <div class="demo-body"><p class="demo-cat">${d.category}</p><p class="demo-title">${d.title}</p><p class="demo-desc">${d.description}</p></div>
+    </button>`;
+  }).join('');
+}
+
 // ── Scroll reveal, with stagger inside [data-stagger] groups ──
 $$('[data-stagger]').forEach(group => {
   const step = parseFloat(group.dataset.stagger) || 80;

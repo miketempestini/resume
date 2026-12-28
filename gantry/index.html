@@ -422,52 +422,89 @@
 </section>
 
 <!-- ── DEMO LIBRARY ──
-     Each card opens a YouTube player. Put the video's ID (the part after
-     watch?v=) in data-youtube; until then the card shows "coming soon".
-     Swap the thumbnail for https://i.ytimg.com/vi/ID/maxresdefault.jpg if you like. -->
+     Every card comes from this list, in this order. When a video is ready, paste
+     its YouTube link into `video`: the "soon" badge goes and the card plays it.
+     `category` has to match one of the filter buttons below, or the card only
+     shows under All. -->
+<script>
+  const DEMOS = [
+    {
+      title: 'Why I built Gantry',
+      category: 'Getting started',
+      description: 'The story behind Gantry, and a quick look at how it works.',
+      image: 'assets/gantry-promo-poster.jpg',
+      video: '',
+    },
+    {
+      title: 'Building a backlog from scratch',
+      category: 'Planning',
+      description: 'Start a project, then add epics, features and stories.',
+      image: 'assets/clip-backlog.jpg',
+      video: '',
+    },
+    {
+      title: 'Connecting your agent',
+      category: 'AI agents',
+      description: 'Set up Claude, Codex or another AI tool.',
+      image: 'assets/clip-banner.jpg',
+      video: '',
+    },
+    {
+      title: 'Planning with your agent',
+      category: 'Planning',
+      description: 'Get a project summary.', // placeholder: needs the full text
+      image: 'assets/clip-roadmap.jpg',
+      video: '',
+    },
+    // Placeholders: replace the title, category and description of cards 5 to 8
+    {
+      title: 'Demo video 5',
+      category: 'Coming soon',
+      description: 'Details coming soon.',
+      image: 'assets/clip-agents.jpg',
+      video: '',
+    },
+    {
+      title: 'Demo video 6',
+      category: 'Coming soon',
+      description: 'Details coming soon.',
+      image: 'assets/clip-releases.jpg?v=2',
+      video: '',
+    },
+    {
+      title: 'Demo video 7',
+      category: 'Coming soon',
+      description: 'Details coming soon.',
+      image: 'assets/clip-backlog.jpg',
+      video: '',
+    },
+    {
+      title: 'Demo video 8',
+      category: 'Coming soon',
+      description: 'Details coming soon.',
+      image: 'assets/clip-banner.jpg',
+      video: '',
+    },
+  ];
+</script>
 <section class="section" id="demos">
   <div class="wrap">
     <div class="lib-head">
       <div>
         <p class="eyebrow reveal">Demo library</p>
         <h2 class="h2 reveal">Watch it work</h2>
-        <p class="lede reveal">Full walkthroughs, start to finish, for every part of Gantry.</p>
+        <p class="lede reveal">Short videos for every part of Gantry.</p>
       </div>
       <div class="filters reveal" role="group" aria-label="Filter demos">
         <span class="glider" aria-hidden="true"></span>
         <button type="button" class="on" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" data-filter="start" aria-pressed="false">Getting started</button>
-        <button type="button" data-filter="ai" aria-pressed="false">AI agents</button>
-        <button type="button" data-filter="plan" aria-pressed="false">Planning</button>
+        <button type="button" data-filter="Getting started" aria-pressed="false">Getting started</button>
+        <button type="button" data-filter="AI agents" aria-pressed="false">AI agents</button>
+        <button type="button" data-filter="Planning" aria-pressed="false">Planning</button>
       </div>
     </div>
 
-    <div class="library" data-stagger="70">
-      <button type="button" class="spot demo soon reveal" data-cat="start" data-youtube="">
-        <div class="demo-thumb"><img src="assets/gantry-promo-poster.jpg" alt="" loading="lazy" /><span class="demo-play"><svg width="20" height="20" aria-hidden="true"><use href="#g-play"/></svg></span><span class="demo-len">soon</span></div>
-        <div class="demo-body"><p class="demo-cat">Getting started</p><p class="demo-title">Gantry in ten minutes</p><p class="demo-desc">A full tour, from a new project to a shipped release.</p></div>
-      </button>
-      <button type="button" class="spot demo soon reveal" data-cat="ai" data-youtube="">
-        <div class="demo-thumb"><img src="assets/clip-banner.jpg" alt="" loading="lazy" /><span class="demo-play"><svg width="20" height="20" aria-hidden="true"><use href="#g-play"/></svg></span><span class="demo-len">soon</span></div>
-        <div class="demo-body"><p class="demo-cat">AI agents</p><p class="demo-title">Connecting your agent</p><p class="demo-desc">Set up Claude Code, Codex or a local model and give it a first ticket.</p></div>
-      </button>
-      <button type="button" class="spot demo soon reveal" data-cat="ai" data-youtube="">
-        <div class="demo-thumb"><img src="assets/clip-agents.jpg" alt="" loading="lazy" /><span class="demo-play"><svg width="20" height="20" aria-hidden="true"><use href="#g-play"/></svg></span><span class="demo-len">soon</span></div>
-        <div class="demo-body"><p class="demo-cat">AI agents</p><p class="demo-title">Handing a ticket to an agent</p><p class="demo-desc">Ask, approve and watch it move from New to Ready for Release.</p></div>
-      </button>
-      <button type="button" class="spot demo soon reveal" data-cat="plan" data-youtube="">
-        <div class="demo-thumb"><img src="assets/clip-backlog.jpg" alt="" loading="lazy" /><span class="demo-play"><svg width="20" height="20" aria-hidden="true"><use href="#g-play"/></svg></span><span class="demo-len">soon</span></div>
-        <div class="demo-body"><p class="demo-cat">Planning</p><p class="demo-title">Building a backlog from scratch</p><p class="demo-desc">Epics, features and stories, with filters and saved views.</p></div>
-      </button>
-      <button type="button" class="spot demo soon reveal" data-cat="plan" data-youtube="">
-        <div class="demo-thumb"><img src="assets/clip-roadmap.jpg" alt="" loading="lazy" /><span class="demo-play"><svg width="20" height="20" aria-hidden="true"><use href="#g-play"/></svg></span><span class="demo-len">soon</span></div>
-        <div class="demo-body"><p class="demo-cat">Planning</p><p class="demo-title">Roadmaps and sprints</p><p class="demo-desc">Schedule on the timeline, plan a sprint, export a PDF.</p></div>
-      </button>
-      <button type="button" class="spot demo soon reveal" data-cat="ai" data-youtube="">
-        <div class="demo-thumb"><img src="assets/clip-releases.jpg?v=2" alt="" loading="lazy" /><span class="demo-play"><svg width="20" height="20" aria-hidden="true"><use href="#g-play"/></svg></span><span class="demo-len">soon</span></div>
-        <div class="demo-body"><p class="demo-cat">AI agents</p><p class="demo-title">Release notes, written for you</p><p class="demo-desc">Ship a release and approve the notes your agent drafts.</p></div>
-      </button>
-    </div>
+    <div class="library" data-stagger="70"></div>
   </div>
 </section>
 
@@ -534,6 +571,6 @@
 </dialog>
 
 <script src="https://makegradient.com/embed.js"></script>
-<script src="gantry.js?v=20261117d"></script>
+<script src="gantry.js?v=20261228a"></script>
 </body>
 </html>

@@ -592,6 +592,14 @@ section { position: relative; z-index: 1; }
 .gains b { margin-top: 16px; font-size: 1rem; font-weight: 600; }
 .gains span { margin-top: 4px; font-size: 0.875rem; color: var(--muted); }
 
+/* ── Review: closing line set large and signed, the rest beside it (below it on small screens, then the name) ── */
+.review { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 64px; }
+.review blockquote { display: contents; }
+.review .h2 { font-size: clamp(1.75rem, 3.6vw, 2.75rem); line-height: 1.15; text-indent: -0.48em; }
+.review-body { grid-column: 2; grid-row: 1 / span 2; display: grid; gap: 16px; font-size: 1.0625rem; color: var(--muted); text-wrap: pretty; }
+.review figcaption { grid-column: 1; margin-top: 24px; font-weight: 500; }
+.review figcaption span { display: block; font-size: 0.875rem; font-weight: 400; color: var(--muted); }
+
 /* ── Demo library ── */
 .lib-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .filters { display: flex; gap: 4px; padding: 4px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-2); position: relative; }
@@ -849,6 +857,8 @@ section { position: relative; z-index: 1; }
   .arch-art { height: auto; }
   .gains { grid-template-columns: 1fr 1fr; }
   .library { grid-template-columns: 1fr 1fr; }
+  .review { display: block; }
+  .review-body { margin-top: 24px; }
   .story-card { grid-template-columns: 1fr; }
   .story-art { border-left: 0; border-top: 1px solid var(--line); min-height: 220px; order: -1; }
   .article-grid { grid-template-columns: minmax(0, 680px); }

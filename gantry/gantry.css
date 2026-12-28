@@ -787,7 +787,7 @@ section { position: relative; z-index: 1; }
 .prose hr { margin: 2.4em 0; border: 0; border-top: 1px solid var(--line); }
 .prose strong { color: var(--text); font-weight: 600; }
 .prose a:not(.btn) { color: var(--blue-ink); text-decoration: underline; text-decoration-color: rgba(96, 165, 250, 0.4); text-underline-offset: 4px; }
-.prose ul { padding-left: 1.2em; }
+.prose ul, .prose ol { padding-left: 1.2em; }
 .prose li + li { margin-top: 0.4em; }
 .prose ul ul { margin-top: 0.4em; }
 .prose a { overflow-wrap: anywhere; }
